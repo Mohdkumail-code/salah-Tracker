@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Salah Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Salah Tracker</h1>
+      <p class="subtitle">Track your 5 daily prayers & charity for missed Salah</p>
+      <p id="todayDate" class="date"></p>
+    </header>
+
+    <section class="summary-card glass">
+      <div class="summary-item">
+        <span class="label">Prayed</span>
+        <span id="prayedCount" class="value">0</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Missed</span>
+        <span id="missedCount" class="value">0</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Charity Today (₹)</span>
+        <span id="charityToday" class="value">0</span>
+      </div>
+    </section>
+
+    <section class="controls glass">
+      <div class="control-group">
+        <label for="charityPerMissed">Charity per missed Salah (₹)</label>
+        <input
+          type="number"
+          id="charityPerMissed"
+          min="0"
+          step="1"
+          value="10"
+        />
+      </div>
+
+      <div class="control-group">
+        <p class="small">
+          Intention: If any Salah is missed, I will give this amount in charity
+          or feed a poor person, in shaa Allah.
+        </p>
+      </div>
+    </section>
+
+    <section class="prayers glass">
+      <h2>Today's Prayers</h2>
+      <div class="prayer-list">
+        <!-- Each prayer row -->
+        <div class="prayer-row" data-prayer="Fajr">
+          <div class="prayer-info">
+            <span class="prayer-name">Fajr</span>
+            <input type="time" class="prayer-time" value="05:00" />
+          </div>
+          <div class="status-buttons">
+            <button class="btn-status prayed" data-status="prayed">Prayed</button>
+            <button class="btn-status missed" data-status="missed">Missed</button>
+          </div>
+          <span class="status-text" data-status-text>Pending</span>
+        </div>
+
+        <div class="prayer-row" data-prayer="Dhuhr">
+          <div class="prayer-info">
+            <span class="prayer-name">Dhuhr</span>
+            <input type="time" class="prayer-time" value="13:15" />
+          </div>
+          <div class="status-buttons">
+            <button class="btn-status prayed" data-status="prayed">Prayed</button>
+            <button class="btn-status missed" data-status="missed">Missed</button>
+          </div>
+          <span class="status-text" data-status-text>Pending</span>
+        </div>
+
+        <div class="prayer-row" data-prayer="Asr">
+          <div class="prayer-info">
+            <span class="prayer-name">Asr</span>
+            <input type="time" class="prayer-time" value="16:30" />
+          </div>
+          <div class="status-buttons">
+            <button class="btn-status prayed" data-status="prayed">Prayed</button>
+            <button class="btn-status missed" data-status="missed">Missed</button>
+          </div>
+          <span class="status-text" data-status-text>Pending</span>
+        </div>
+
+        <div class="prayer-row" data-prayer="Maghrib">
+          <div class="prayer-info">
+            <span class="prayer-name">Maghrib</span>
+            <input type="time" class="prayer-time" value="18:00" />
+          </div>
+          <div class="status-buttons">
+            <button class="btn-status prayed" data-status="prayed">Prayed</button>
+            <button class="btn-status missed" data-status="missed">Missed</button>
+          </div>
+          <span class="status-text" data-status-text>Pending</span>
+        </div>
+
+        <div class="prayer-row" data-prayer="Isha">
+          <div class="prayer-info">
+            <span class="prayer-name">Isha</span>
+            <input type="time" class="prayer-time" value="20:00" />
+          </div>
+          <div class="status-buttons">
+            <button class="btn-status prayed" data-status="prayed">Prayed</button>
+            <button class="btn-status missed" data-status="missed">Missed</button>
+          </div>
+          <span class="status-text" data-status-text>Pending</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-prayer glass">
+      <h2>Next Salah Reminder</h2>
+      <p id="nextPrayerText">Set your times to see the next Salah.</p>
+      <p id="countdownText" class="countdown"></p>
+    </section>
+
+    <footer class="footer">
+      <p class="small">
+        Reminder: This tool is to help your discipline. The real reward is with
+        Allah. 🌙
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
